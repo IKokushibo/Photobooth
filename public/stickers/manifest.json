@@ -1,0 +1,232 @@
+{
+  "items": [
+    {
+      "id": "vine-scroll",
+      "name": "scroll",
+      "group": "filigree",
+      "src": "/stickers/vine-scroll.svg"
+    },
+    {
+      "id": "vine-branch",
+      "name": "branch",
+      "group": "filigree",
+      "src": "/stickers/vine-branch.svg"
+    },
+    {
+      "id": "vine-curl",
+      "name": "curl",
+      "group": "filigree",
+      "src": "/stickers/vine-curl.svg"
+    },
+    {
+      "id": "vine-bloom",
+      "name": "bloom",
+      "group": "filigree",
+      "src": "/stickers/vine-bloom.svg"
+    },
+    {
+      "id": "vine-corner",
+      "name": "corner",
+      "group": "filigree",
+      "src": "/stickers/vine-corner.svg"
+    },
+    {
+      "id": "vine-sprig",
+      "name": "sprig",
+      "group": "filigree",
+      "src": "/stickers/vine-sprig.svg"
+    },
+    {
+      "id": "vine-trail",
+      "name": "vine trail",
+      "group": "fine line",
+      "src": "/stickers/vine-trail.svg"
+    },
+    {
+      "id": "lily",
+      "name": "lily",
+      "group": "fine line",
+      "src": "/stickers/lily.svg"
+    },
+    {
+      "id": "thorn-trail",
+      "name": "thorn trail",
+      "group": "fine line",
+      "src": "/stickers/thorn-trail.svg"
+    },
+    {
+      "id": "tendril",
+      "name": "tendril",
+      "group": "fine line",
+      "src": "/stickers/tendril.svg"
+    },
+    {
+      "id": "rose-line",
+      "name": "rose line",
+      "group": "fine line",
+      "src": "/stickers/rose-line.svg"
+    },
+    {
+      "id": "star-spark",
+      "name": "star spark",
+      "group": "fine line",
+      "src": "/stickers/star-spark.svg"
+    },
+    {
+      "id": "butterfly-line",
+      "name": "butterfly line",
+      "group": "fine line",
+      "src": "/stickers/butterfly-line.svg"
+    },
+    {
+      "id": "baby-breath",
+      "name": "baby breath",
+      "group": "fine line",
+      "src": "/stickers/baby-breath.svg"
+    },
+    {
+      "id": "daisy",
+      "name": "daisy",
+      "group": "pressed",
+      "src": "/stickers/daisy.svg"
+    },
+    {
+      "id": "cosmos-flower",
+      "name": "cosmos flower",
+      "group": "pressed",
+      "src": "/stickers/cosmos-flower.svg"
+    },
+    {
+      "id": "queen-annes-lace",
+      "name": "queen annes lace",
+      "group": "pressed",
+      "src": "/stickers/queen-annes-lace.svg"
+    },
+    {
+      "id": "lavender",
+      "name": "lavender",
+      "group": "pressed",
+      "src": "/stickers/lavender.svg"
+    },
+    {
+      "id": "fern",
+      "name": "fern",
+      "group": "pressed",
+      "src": "/stickers/fern.svg"
+    },
+    {
+      "id": "berry-sprig",
+      "name": "berry sprig",
+      "group": "pressed",
+      "src": "/stickers/berry-sprig.svg"
+    },
+    {
+      "id": "clover",
+      "name": "clover",
+      "group": "pressed",
+      "src": "/stickers/clover.svg"
+    },
+    {
+      "id": "tulip",
+      "name": "tulip",
+      "group": "pressed",
+      "src": "/stickers/tulip.svg"
+    },
+    {
+      "id": "rose",
+      "name": "rose",
+      "group": "pressed",
+      "src": "/stickers/rose.svg"
+    },
+    {
+      "id": "wild-stem",
+      "name": "wild stem",
+      "group": "pressed",
+      "src": "/stickers/wild-stem.svg"
+    },
+    {
+      "id": "heart",
+      "name": "heart",
+      "group": "pressed",
+      "src": "/stickers/heart.svg"
+    },
+    {
+      "id": "heart-outline",
+      "name": "heart outline",
+      "group": "pressed",
+      "src": "/stickers/heart-outline.svg"
+    },
+    {
+      "id": "bow",
+      "name": "bow",
+      "group": "pressed",
+      "src": "/stickers/bow.svg"
+    },
+    {
+      "id": "ribbon",
+      "name": "ribbon",
+      "group": "pressed",
+      "src": "/stickers/ribbon.svg"
+    },
+    {
+      "id": "butterfly",
+      "name": "butterfly",
+      "group": "pressed",
+      "src": "/stickers/butterfly.svg"
+    },
+    {
+      "id": "star",
+      "name": "star",
+      "group": "pressed",
+      "src": "/stickers/star.svg"
+    },
+    {
+      "id": "sparkle",
+      "name": "sparkle",
+      "group": "pressed",
+      "src": "/stickers/sparkle.svg"
+    },
+    {
+      "id": "swirl",
+      "name": "swirl",
+      "group": "pressed",
+      "src": "/stickers/swirl.svg"
+    },
+    {
+      "id": "moon",
+      "name": "moon",
+      "group": "pressed",
+      "src": "/stickers/moon.svg"
+    },
+    {
+      "id": "snowflake",
+      "name": "snowflake",
+      "group": "pressed",
+      "src": "/stickers/snowflake.svg"
+    },
+    {
+      "id": "holly",
+      "name": "holly",
+      "group": "pressed",
+      "src": "/stickers/holly.svg"
+    },
+    {
+      "id": "candy-cane",
+      "name": "candy cane",
+      "group": "pressed",
+      "src": "/stickers/candy-cane.svg"
+    },
+    {
+      "id": "bell",
+      "name": "bell",
+      "group": "pressed",
+      "src": "/stickers/bell.svg"
+    },
+    {
+      "id": "bunny",
+      "name": "bunny",
+      "group": "pressed",
+      "src": "/stickers/bunny.svg"
+    }
+  ]
+}

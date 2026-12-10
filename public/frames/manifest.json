@@ -1,0 +1,143 @@
+{
+  "items": [
+    {
+      "id": "candy-cane",
+      "name": "candy cane",
+      "kind": "strip",
+      "src": "/frames/candy-cane.png",
+      "background": null,
+      "ink": "#7d1222",
+      "art": {
+        "left": 170,
+        "top": 130,
+        "width": 660,
+        "height": 1630,
+        "source": {
+          "width": 1000,
+          "height": 1800
+        },
+        "bleedTop": 80
+      },
+      "windows": [
+        {
+          "x": 232,
+          "y": 212,
+          "width": 536,
+          "height": 296
+        },
+        {
+          "x": 232,
+          "y": 522,
+          "width": 536,
+          "height": 336
+        },
+        {
+          "x": 232,
+          "y": 852,
+          "width": 536,
+          "height": 336
+        },
+        {
+          "x": 232,
+          "y": 1182,
+          "width": 536,
+          "height": 326
+        }
+      ],
+      "caption": 1620,
+      "captionScale": 1.0
+    },
+    {
+      "id": "snowfall",
+      "name": "snowfall",
+      "kind": "strip",
+      "src": "/frames/snowfall.png",
+      "background": null,
+      "ink": "#4a3566",
+      "art": {
+        "left": 170,
+        "top": 120,
+        "width": 660,
+        "height": 1640,
+        "source": {
+          "width": 1000,
+          "height": 1800
+        },
+        "bleedTop": 90
+      },
+      "windows": [
+        {
+          "x": 232,
+          "y": 182,
+          "width": 536,
+          "height": 326
+        },
+        {
+          "x": 232,
+          "y": 522,
+          "width": 536,
+          "height": 336
+        },
+        {
+          "x": 232,
+          "y": 852,
+          "width": 536,
+          "height": 336
+        },
+        {
+          "x": 232,
+          "y": 1182,
+          "width": 536,
+          "height": 326
+        }
+      ],
+      "caption": null
+    },
+    {
+      "id": "gingerbread",
+      "name": "gingerbread",
+      "kind": "strip",
+      "src": "/frames/gingerbread.png",
+      "background": null,
+      "ink": "#6b3410",
+      "art": {
+        "left": 180,
+        "top": 130,
+        "width": 640,
+        "height": 1630,
+        "source": {
+          "width": 1000,
+          "height": 1800
+        },
+        "bleedTop": 130
+      },
+      "windows": [
+        {
+          "x": 232,
+          "y": 152,
+          "width": 536,
+          "height": 356
+        },
+        {
+          "x": 222,
+          "y": 522,
+          "width": 556,
+          "height": 336
+        },
+        {
+          "x": 222,
+          "y": 852,
+          "width": 556,
+          "height": 336
+        },
+        {
+          "x": 222,
+          "y": 1182,
+          "width": 556,
+          "height": 296
+        }
+      ],
+      "caption": null
+    }
+  ]
+}
