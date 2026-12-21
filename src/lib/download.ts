@@ -41,9 +41,18 @@ function wantsShareSheet(): boolean {
 
 export type SavedTo = 'photos' | 'downloads' | 'cancelled'
 
-export async function saveStrip(canvas: HTMLCanvasElement): Promise<SavedTo> {
+export type SaveResult = { to: SavedTo; name: string; bytes: number }
+
+// onStep is told which part of the save is under way: 1 while the image is
+// encoded, 2 while it is handed to the device. the booth shows these as progress
+export async function saveStrip(
+  canvas: HTMLCanvasElement,
+  onStep?: (step: 1 | 2) => void,
+): Promise<SaveResult> {
+  onStep?.(1)
   const blob = await canvasToBlob(canvas)
   const name = fileName()
+  onStep?.(2)
 
   if (wantsShareSheet()) {
     const file = new File([blob], name, { type: 'image/png' })
@@ -52,16 +61,18 @@ export async function saveStrip(canvas: HTMLCanvasElement): Promise<SavedTo> {
         // the file on its own: adding text to the share takes "save image" off
         // the sheet on ios
         await navigator.share({ files: [file] })
-        return 'photos'
+        return { to: 'photos', name, bytes: blob.size }
       } catch (error) {
         // backing out of the sheet is a decision, not a failure
-        if (error instanceof Error && error.name === 'AbortError') return 'cancelled'
+        if (error instanceof Error && error.name === 'AbortError') {
+          return { to: 'cancelled', name, bytes: blob.size }
+        }
       }
     }
   }
 
   downloadBlob(blob, name)
-  return 'downloads'
+  return { to: 'downloads', name, bytes: blob.size }
 }
 
 export function canShareStrip(): boolean {

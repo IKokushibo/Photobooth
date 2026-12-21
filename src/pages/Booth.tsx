@@ -7,11 +7,12 @@ import { StripPreview } from '../booth/StripPreview'
 import { ARRANGEMENTS, placeArrangement } from '../booth/presets'
 import { useCamera } from '../booth/useCamera'
 import { Frame, PAPER_FRAMES, Sticker, loadFrames, loadStickers } from '../lib/assets'
-import { BOOTH_NAME, PARTY_NAME, PARTY_YEAR } from '../lib/config'
+import { BOOTH_NAME, PARTY_DATE, PARTY_NAME, PARTY_YEAR } from '../lib/config'
 import { cssFilter, filterById, withExposure } from '../lib/filters'
 import { CaptionFace, PlacedSticker, StripOptions, renderStrip } from '../lib/render'
 import { CAPTURE_HEIGHT, CAPTURE_WIDTH, STRIP, bleedTop, drawCover } from '../lib/strip'
 import { canShareStrip, downloadStrip, saveStrip, shareStrip } from '../lib/download'
+import { SaveModal, type SaveProgress } from '../booth/SaveModal'
 import '../styles/booth.css'
 
 type Phase = 'intro' | 'shoot' | 'develop' | 'edit'
@@ -24,10 +25,6 @@ const DEVELOP_MS = 5200
 
 function sleep(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms))
-}
-
-function todayLabel(): string {
-  return new Date().toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' })
 }
 
 // the slice of the open tray that stays usable while the strip grows, and the
@@ -52,7 +49,7 @@ export function Booth() {
   const [paper, setPaper] = useState(0.42)
   const [captionFace, setCaptionFace] = useState<CaptionFace>('script')
   const [caption, setCaption] = useState(PARTY_NAME)
-  const [subcaption, setSubcaption] = useState(todayLabel())
+  const [subcaption, setSubcaption] = useState(PARTY_DATE)
   const [placed, setPlaced] = useState<PlacedSticker[]>([])
   const [selectedSticker, setSelectedSticker] = useState<string | null>(null)
   // on a phone the strip and the panel share one screen, so the guest can drag
@@ -105,6 +102,7 @@ export function Booth() {
   const [shooting, setShooting] = useState(false)
   const [busy, setBusy] = useState<string | null>(null)
   const [note, setNote] = useState<string | null>(null)
+  const [saveProgress, setSaveProgress] = useState<SaveProgress | null>(null)
 
   useEffect(() => {
     loadFrames().then((loaded) => {
@@ -134,7 +132,7 @@ export function Booth() {
       exposure,
       paper,
       caption: PARTY_NAME,
-      subcaption: String(PARTY_YEAR),
+      subcaption: PARTY_DATE,
       captionFace: 'script',
       stickers: [
         { key: 'sample-1', stickerId: 'sigil-spine', src: '/stickers/sigil-spine.svg', x: 0.33, y: 0.15, size: 0.19, rotation: -0.2 },
@@ -263,13 +261,18 @@ export function Booth() {
 
   async function handleSave() {
     setBusy('saving')
+    setSaveProgress({ status: 'working', step: 0 })
     try {
       const canvas = await renderStrip(stripOptions)
-      const savedTo = await saveStrip(canvas)
-      if (savedTo === 'photos') setNote('saved to your photos')
-      else if (savedTo === 'downloads') setNote('saved to your downloads')
+      const result = await saveStrip(canvas, (step) => setSaveProgress({ status: 'working', step }))
+      setSaveProgress({ status: 'done', result })
     } catch {
-      setNote('saving fell over, try again')
+      // the step it fell over on is the one the modal marks as failed
+      setSaveProgress((current) => ({
+        status: 'error',
+        step: current?.status === 'working' ? current.step : 0,
+        message: 'saving fell over, try again',
+      }))
     } finally {
       setBusy(null)
     }
@@ -430,6 +433,13 @@ export function Booth() {
   return (
     <div className="booth edit">
       {backdrop}
+      {saveProgress && (
+        <SaveModal
+          progress={saveProgress}
+          onClose={() => setSaveProgress(null)}
+          onRetry={handleSave}
+        />
+      )}
       <header className="bar">
         <span className="mark">{BOOTH_NAME}</span>
         <span className="bar-note">{STRIP.photoCount} exposures · ready</span>

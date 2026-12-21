@@ -810,6 +810,154 @@
   color: var(--gold);
 }
 
+/* the save dialog: a scrim over the editor, and a sheet with the steps in it */
+
+.modal-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(4, 14, 9, 0.72);
+  backdrop-filter: blur(4px);
+  animation: lights-up 200ms ease both;
+}
+
+.modal {
+  width: min(440px, 100%);
+  max-height: calc(100dvh - 40px);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 24px;
+  background: var(--sheet);
+  color: var(--ink);
+  border: 1px solid var(--edge);
+  border-radius: var(--radius-sheet);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+}
+
+.modal-title {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(22px, 4vw, 26px);
+  line-height: 1.1;
+}
+
+.modal-sub {
+  margin: 6px 0 0;
+  color: var(--muted);
+}
+
+.modal-progress {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--ground-deep);
+  overflow: hidden;
+}
+
+.modal-progress-fill {
+  height: 100%;
+  background: var(--gold);
+  transition: width 0.4s ease;
+}
+
+.modal-progress-fill.failed {
+  background: var(--berry);
+}
+
+.modal-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.modal-step {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--muted);
+}
+
+.modal-step.current,
+.modal-step.complete {
+  color: var(--ink);
+}
+
+.modal-step.failed {
+  color: var(--berry);
+}
+
+.modal-step-mark {
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--edge);
+  font-size: 12px;
+}
+
+.modal-step.current .modal-step-mark {
+  border-color: var(--gold);
+  color: var(--gold);
+  animation: save-pulse 1.2s ease-in-out infinite;
+}
+
+.modal-step.complete .modal-step-mark {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--ground-deep);
+}
+
+.modal-step.failed .modal-step-mark {
+  border-color: var(--berry);
+  color: var(--berry);
+}
+
+@keyframes save-pulse {
+  50% {
+    box-shadow: 0 0 0 6px rgba(232, 195, 106, 0.15);
+  }
+}
+
+.modal-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 16px;
+  margin: 0;
+}
+
+.modal-details dt {
+  font-size: var(--fs-small);
+  color: var(--muted);
+}
+
+.modal-details dd {
+  margin: 2px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal-step.current .modal-step-mark {
+    animation: none;
+  }
+}
+
 /* a guest with reduce motion on still gets the print, without the tumble: the
    strip slides straight out and develops, over a shorter beat */
 @media (prefers-reduced-motion: reduce) {

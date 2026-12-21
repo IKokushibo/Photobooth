@@ -14,3 +14,5 @@ export const BOOTH_NAME = 'christmas photobooth'
 // printed on the strip footer, and the line the invite leads with
 export const PARTY_NAME = 'merry christmas'
 export const PARTY_YEAR = new Date().getFullYear()
+// the date printed under the name on every strip, as the booth starts with it
+export const PARTY_DATE = 'December 24, 2026'
