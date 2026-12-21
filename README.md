@@ -1,14 +1,12 @@
-# holiday photobooth
-
-live at **[holiday-photobooth.vercel.app](https://holiday-photobooth.vercel.app/)**
+# christmas photobooth
 
 a browser photobooth for a party, plus an ascii christmas tree to put on the tv.
 
-- **`/`** — the booth. three photos on a countdown, the strip drops out of the
-  slot and develops, then you press flowers and sigils into it, set the look and
+- **landing** — a lit 3d ascii christmas tree spinning behind the title. drag
+  it around, then press **step inside** to open the booth.
+- **booth** — four photos on a countdown, the strip drops out of the slot and
+  develops, then you press ornaments and snowflakes into it, set the look and
   save it. works on mobile and desktop, and nothing leaves the device.
-- **`/invite`** — a lit 3d christmas tree rasterised into a character grid. it
-  turns on its trunk, you can drag it around, and a tap takes you to the booth.
 
 ## running it
 
@@ -29,9 +27,12 @@ node scripts/make-stickers.mjs   # redraws every sticker and the border frame
 
 ## deploying
 
-it is a plain vite app, so the vercel defaults are right (`npm run build`,
-output `dist`). `vercel.json` rewrites every path to `index.html`. set
-`VITE_BOOTH_URL` to the deployed url so the invite's qr code points at the booth.
+it is a plain vite app. on vercel, import the github repo and deploy: no
+settings to change and no environment variables needed. `vercel.json` already
+sets the framework, the build (`npm run build`, output `dist`), long caching on
+the hashed files in `/assets`, and rewrites every path to `index.html`.
+
+vercel serves over https, which is what the camera needs on a phone.
 
 ## the strip
 

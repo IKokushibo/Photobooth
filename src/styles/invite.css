@@ -1,70 +1,370 @@
-.invite {
+.landing {
+  --pine: #0a1f16;
+  --pine-deep: #061510;
+  --gold: #e8c36a;
+  --cream: #f7efe2;
+  --berry: #b3203a;
+
+  position: relative;
   height: 100dvh;
   overflow: hidden;
-  display: grid;
-  place-items: stretch;
-  padding: 0;
-  background: #06110a;
-}
-
-.invite-card {
-  width: 100%;
-  height: 100%;
-  min-height: 0;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: clamp(2px, 0.6vmin, 10px);
-  padding: clamp(6px, 0.9vmin, 14px);
-  background: #06110a;
-  color: #e9f2e6;
+  background:
+    radial-gradient(120% 80% at 85% 20%, rgba(179, 32, 58, 0.24), transparent 60%),
+    radial-gradient(90% 70% at 10% 100%, rgba(232, 195, 106, 0.1), transparent 60%),
+    linear-gradient(160deg, var(--pine) 0%, var(--pine-deep) 100%);
+  color: var(--cream);
   cursor: grab;
   touch-action: none;
-  transition: background 0.6s ease, color 0.6s ease;
+  user-select: none;
 }
 
-.invite-card:active {
+.landing:active {
   cursor: grabbing;
 }
 
-.invite-head {
-  text-align: center;
+/* the ascii tree canvas: full-screen behind the content. only an interactive one
+   takes the pointer, so anything over a non-interactive one stays clickable */
+.tree-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
 }
 
-.invite-title {
+.tree-canvas.interactive {
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+}
+
+.tree-canvas.interactive:active {
+  cursor: grabbing;
+}
+
+/* on the booth the tree sits behind every screen, pinned to the window and
+   dimmed so the card and the strip read on top of it */
+.booth > .booth-tree {
+  position: fixed;
+  inset: 0;
+  /* below the booth's own content, which is the booth's stacking context */
+  z-index: -1;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  opacity: 0.4;
+}
+
+.landing-glow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 56vmax;
+  height: 56vmax;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(232, 195, 106, 0.1), transparent 65%);
+  pointer-events: none;
+}
+
+.landing-top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: clamp(16px, 3vw, 32px) clamp(20px, 5vw, 64px);
+  font-size: var(--fs-small);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(247, 239, 226, 0.75);
+  pointer-events: none;
+}
+
+.landing-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+}
+
+.landing-star {
+  color: var(--gold);
+  font-size: 1.3em;
+}
+
+.landing-main {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(160px, 0.85fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(16px, 3vw, 48px);
+  padding: 0 clamp(20px, 5vw, 64px) clamp(24px, 5vh, 56px);
+  pointer-events: none;
+}
+
+.landing-copy {
+  position: relative;
+}
+
+.landing-eyebrow {
+  margin: 0 0 18px;
+  font-size: var(--fs-small);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.landing-title {
   margin: 0;
   font-family: var(--serif);
-  font-size: clamp(20px, 3.4vmin, 44px);
   font-weight: 400;
-  line-height: 1;
-  letter-spacing: -0.01em;
+  font-size: clamp(48px, 7.5vw, 120px);
+  line-height: 0.88;
+  letter-spacing: -0.02em;
+  text-shadow: 0 4px 24px rgba(6, 21, 16, 0.7);
 }
 
-.invite-call {
-  margin: 0.4em 0 0;
-  font-size: clamp(10px, 1.2vmin, 15px);
-  letter-spacing: 0.04em;
-  color: #ffc21f;
-  opacity: 0.85;
-}
-
-/* the header steps aside while the tree comes apart */
-.invite-card.leaving .invite-head {
-  opacity: 0;
-  transition: opacity 0.5s ease;
-}
-
-.invite-canvas {
-  flex: 1;
-  width: 100%;
-  min-height: 0;
+.landing-title em {
   display: block;
+  color: var(--gold);
+  font-style: italic;
 }
 
-.invite-foot {
-  text-align: center;
+.landing-lead {
+  max-width: 32ch;
+  margin: 24px 0 28px;
+  font-size: clamp(14px, 1.2vw, 17px);
+  line-height: 1.6;
+  color: rgba(247, 239, 226, 0.82);
+  text-shadow: 0 2px 14px rgba(6, 21, 16, 0.8);
+}
+
+.landing-cta {
+  pointer-events: auto;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 54px;
+  padding: 0 28px;
+  border-radius: 999px;
+  background: var(--gold);
+  color: var(--pine-deep);
+  font-size: 16px;
+  font-weight: 600;
+  box-shadow: 0 10px 40px rgba(232, 195, 106, 0.3);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.landing-cta:hover {
+  background: #f2d488;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 50px rgba(232, 195, 106, 0.45);
+}
+
+.landing-cta:hover svg {
+  transform: translateX(3px);
+}
+
+.landing-cta svg {
+  transition: transform 0.2s ease;
+}
+
+.landing-cta:focus-visible {
+  outline: 2px solid var(--cream);
+  outline-offset: 4px;
+}
+
+.landing-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  margin: 34px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-body);
+  color: rgba(247, 239, 226, 0.72);
+}
+
+.landing-steps b {
+  margin-right: 8px;
+  font-weight: 500;
+  color: var(--gold);
+}
+
+/* sample strips fanned out on the right */
+.landing-strips {
+  position: relative;
+  height: min(64vh, 520px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.landing-strip {
+  position: absolute;
+  width: clamp(92px, 9.5vw, 138px);
+  aspect-ratio: 1 / 3;
   display: flex;
   flex-direction: column;
-  gap: 0.3em;
+  gap: 8px;
+  padding: 10px 10px 0;
+  border-radius: 4px;
+  background: #fbf5e9;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5), 0 2px 6px rgba(0, 0, 0, 0.3);
+  transform: translateX(calc((var(--order) - 1) * 86%)) rotate(var(--tilt));
+  animation: strip-drop 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--order) * 140ms + 200ms);
 }
 
+.landing-shot {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 2px;
+  font-size: clamp(14px, 1.5vw, 20px);
+  color: rgba(255, 248, 236, 0.85);
+}
+
+.tone-ember .landing-shot {
+  background:
+    radial-gradient(circle at 30% 35%, rgba(255, 214, 140, 0.55) 0 6%, transparent 7%),
+    radial-gradient(circle at 70% 60%, rgba(255, 170, 120, 0.4) 0 9%, transparent 10%),
+    linear-gradient(150deg, #8a1c2c, #3d0d16);
+}
+
+.tone-pine .landing-shot {
+  background:
+    radial-gradient(circle at 65% 30%, rgba(232, 195, 106, 0.6) 0 5%, transparent 6%),
+    radial-gradient(circle at 25% 70%, rgba(255, 240, 200, 0.35) 0 8%, transparent 9%),
+    linear-gradient(150deg, #1e5637, #0b2418);
+}
+
+.tone-frost .landing-shot {
+  background:
+    radial-gradient(circle at 40% 30%, rgba(255, 255, 255, 0.6) 0 5%, transparent 6%),
+    radial-gradient(circle at 75% 75%, rgba(200, 225, 255, 0.4) 0 8%, transparent 9%),
+    linear-gradient(150deg, #3f5b78, #16243a);
+}
+
+.landing-caption {
+  margin: 0;
+  padding: 10px 0 12px;
+  text-align: center;
+  font-family: var(--script);
+  font-size: clamp(13px, 1.25vw, 18px);
+  line-height: 1;
+  white-space: nowrap;
+  color: #5a1a24;
+}
+
+@keyframes strip-drop {
+  from {
+    opacity: 0;
+    transform: translateX(calc((var(--order) - 1) * 86%)) translateY(-40px) rotate(0deg);
+  }
+}
+
+/* the camera flash that carries you into the booth */
+.landing-flash {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: #fffaf0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.landing.leaving .landing-flash {
+  animation: flash 820ms ease-out forwards;
+}
+
+.landing.leaving .landing-main,
+.landing.leaving .landing-top {
+  transform: scale(0.98);
+  transition: transform 0.6s ease;
+}
+
+@keyframes flash {
+  0% {
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.85;
+  }
+}
+
+/* on a narrow screen the tree takes the top half and the words sit under it */
+@media (max-width: 960px) {
+  .landing-tree {
+    top: 7%;
+    bottom: auto;
+    height: 50%;
+    mask-image: linear-gradient(to bottom, #000 80%, transparent);
+  }
+
+  .landing-main {
+    grid-template-columns: 1fr;
+    align-content: end;
+    gap: 12px;
+  }
+
+  .landing-center-spacer,
+  .landing-strips {
+    display: none;
+  }
+
+  .landing-copy {
+    text-align: center;
+  }
+
+  .landing-eyebrow {
+    margin-bottom: 10px;
+  }
+
+  .landing-title {
+    font-size: clamp(40px, 11vw, 72px);
+  }
+
+  .landing-title em {
+    display: inline;
+    margin-left: 0.2em;
+  }
+
+  .landing-lead {
+    margin: 12px auto 18px;
+    font-size: 14px;
+  }
+
+  .landing-steps {
+    justify-content: center;
+    margin-top: 16px;
+    font-size: var(--fs-small);
+  }
+}
+
+@media (max-width: 520px) {
+  .landing-title em {
+    display: block;
+    margin-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-strip {
+    animation: none;
+  }
+
+  .landing.leaving .landing-flash {
+    animation-duration: 1ms;
+  }
+}

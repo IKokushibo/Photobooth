@@ -1,4 +1,6 @@
 import { CSSProperties, PointerEvent as ReactPointerEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { TreeCanvas } from '../invite/TreeCanvas'
+import { AsciiPrompt } from '../booth/AsciiPrompt'
 import { CameraStage } from '../booth/CameraStage'
 import { Dial, FilterTray, FrameTray, StickerTray } from '../booth/Trays'
 import { StripPreview } from '../booth/StripPreview'
@@ -287,9 +289,27 @@ export function Booth() {
     }
   }
 
+  // the ascii tree behind every screen. it stops drawing while the camera is
+  // live, so the shoot is not sharing its frames with the tree
+  // lower right on a desktop, where it sits clear of the card. a phone is too
+  // narrow for that corner to hold the tree, so it stays centred there
+  const narrow = window.innerWidth < 760
+  // on a phone the camera keeps the processor, so the tree stops while it is
+  // live. on a desktop it keeps turning behind the camera page
+  const touch = window.matchMedia('(pointer: coarse)').matches
+  const backdrop = (
+    <TreeCanvas
+      className="booth-tree"
+      running={phase !== 'shoot' || !touch}
+      anchorX={narrow ? 0.5 : 0.86}
+      anchorY={narrow ? 0.52 : 0.72}
+    />
+  )
+
   if (phase === 'intro') {
     return (
       <div className="booth intro">
+        {backdrop}
         <header className="bar">
           <span className="mark">{BOOTH_NAME}</span>
           <span className="bar-note">
@@ -299,10 +319,12 @@ export function Booth() {
 
         <div className="intro-layout">
           <div className="intro-card">
-            <h1 className="intro-title">Four photographs, one strip.</h1>
+            <h1 className="intro-title">
+              Four poses, <em>one keepsake.</em>
+            </h1>
             <p className="intro-copy">
-              The booth counts you in four times, then the strip drops out of the slot and develops.
-              Press flowers and sigils into it, set the look, keep it.
+              The booth counts you in four times, then your strip slides out and develops. Press
+              ornaments, snowflakes and sprigs into it, pick a look, and keep it.
             </p>
             <button className="button" onClick={openBooth}>
               Start the booth
@@ -322,6 +344,8 @@ export function Booth() {
     const pending = shots.filter((shot) => !shot).length
     return (
       <div className="booth shoot">
+        {backdrop}
+        <AsciiPrompt shooting={shooting} countdown={countdown} flashing={flashing} />
         <header className="bar">
           <span className="mark">{BOOTH_NAME}</span>
           <span className="bar-note">{filledShots.length} of {STRIP.photoCount} exposed</span>
@@ -382,6 +406,7 @@ export function Booth() {
   if (phase === 'develop') {
     return (
       <div className="booth develop" onClick={() => setPhase('edit')}>
+        {backdrop}
         <header className="bar">
           <span className="mark">{BOOTH_NAME}</span>
         </header>
@@ -404,6 +429,7 @@ export function Booth() {
 
   return (
     <div className="booth edit">
+      {backdrop}
       <header className="bar">
         <span className="mark">{BOOTH_NAME}</span>
         <span className="bar-note">{STRIP.photoCount} exposures · ready</span>
