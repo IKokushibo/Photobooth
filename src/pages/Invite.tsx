@@ -12,14 +12,6 @@ const STRIPS = [
   { tone: 'frost', caption: 'ho ho ho', tilt: 10 },
 ] as const
 
-const FAMILY_ASCII = [
-  '                         ~~~                                                       ',
-  '  ___   _   ___ _____ _  _  _   _   ___  ___ ___     ___  _   __  __ ___ _ __   __',
-  ' / __| /_\\ / __|_   _/_\\| \\| | /_\\ | _ \\| __/ __|   | __|/_\\ |  \\/  |_ _| |\\ \\ / /',
-  '| (__ / _ \\\\__ \\ | |/ _ \\ .` |/ _ \\|   /| _|\\__ \\   | _|/ _ \\| |\\/| || || |_\\ V / ',
-  ' \\___/_/ \\_\\___/ |_/_/ \\_\\_|\\_/_/ \\_\\_|_\\___|___/   |_|/_/ \\_\\_|  |_|___|____|_|  ',
-].join('\n')
-
 export function Invite({ onEnter }: { onEnter: () => void }) {
   const [leaving, setLeaving] = useState(false)
 
@@ -40,10 +32,6 @@ export function Invite({ onEnter }: { onEnter: () => void }) {
         </span>
         <span className="landing-year">{PARTY_YEAR}</span>
       </header>
-
-      <div className="landing-family-wrap" aria-label="Castañares Family">
-        <pre className="landing-family">{FAMILY_ASCII}</pre>
-      </div>
 
       <main className="landing-main">
         <section className="landing-copy">
